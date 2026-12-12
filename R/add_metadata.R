@@ -84,7 +84,7 @@ add_metadata <- function(
     destfile <- file.path(tempdir(), paste0(to_use$name, ".Rdata"))
 
 
-    if (verbose) message(paste(Sys.time(), "downloading the", to_use$object, "metadata to", destfile))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} downloading the {to_use$object} metadata to {.file {destfile}}"))
     download_retry(
         url = to_use$url,
         destfile = destfile,
@@ -106,7 +106,7 @@ add_metadata <- function(
         map <- match(colData(rse)$run, new_meta[, to_use$sample_id])
     }
     if (verbose) {
-        message(paste(Sys.time(), "found", sum(!is.na(map)), "out of", length(map), "samples in the", to_use$object, "metadata"))
+        cli::cli_inform(c("i" = "{format(Sys.time())} found {sum(!is.na(map))} out of {length(map)} samples in the {to_use$object} metadata"))
     }
 
     ## Make a dummy table with the new metadata to be added

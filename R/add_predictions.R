@@ -78,7 +78,7 @@ add_predictions <- function(
             error = function(e) {
                 print(e)
                 v <- "0.0.05"
-                message(paste(Sys.time(), "Failed to check the latest version, using version", v))
+                cli::cli_inform(c("!" = "{format(Sys.time())} Failed to check the latest version, using version {v}."))
                 return(v)
             }
         )
@@ -92,7 +92,7 @@ add_predictions <- function(
     )
     destfile <- file.path(tempdir(), predfile)
 
-    if (verbose) message(paste(Sys.time(), "downloading the predictions to", destfile))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} downloading the predictions to {.file {destfile}}"))
     download_retry(
         url = url,
         destfile = destfile,

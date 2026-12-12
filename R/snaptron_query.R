@@ -73,28 +73,27 @@ snaptron_query <- function(junctions, version = "srav1", verbose = TRUE, async =
     )
 
     ## Get results
-    if (verbose) message(paste(Sys.time(), "querying Snaptron"))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} querying Snaptron"))
     query_res <- getURL(urls, async = async)
 
     ## Split by line
-    if (verbose) message(paste(Sys.time(), "processing results"))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} processing results"))
     query_split <- strsplit(query_res, "\n")
     names(query_split) <- NULL
 
     ## Are there any valid ones?
     valid <- which(elementNROWS(query_split) > 0)
     if (length(valid) == 0) {
-        message(paste(
-            Sys.time(),
-            "found no exon-exon junctions in Intropolis version", version,
-            "matching your query: this version uses",
-            ifelse(version == "srav1", "hg19", "hg38"), "coordinates."
+        cli::cli_inform(c(
+            "!" = "{format(Sys.time())} found no exon-exon junctions in
+            Intropolis version {version} matching your query: this version
+            uses {ifelse(version == 'srav1', 'hg19', 'hg38')} coordinates."
         ))
         return(NULL)
     }
 
     ## Extract information
-    if (verbose) message(paste(Sys.time(), "extracting information"))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} extracting information"))
     info <- lapply(query_split[valid], function(jxs) {
         matrix(strsplit(jxs, "\t")[[1]], ncol = 18)
     })

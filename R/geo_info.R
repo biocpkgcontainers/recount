@@ -36,9 +36,9 @@ geo_info <- function(
     stopifnot(is.character(geoid) & length(geoid) == 1)
 
     if (verbose) {
-        message(paste(
-            Sys.time(),
-            "finding GEO information for GEO accession id", geoid
+        cli::cli_inform(c(
+            "i" = "{format(Sys.time())} finding GEO information for GEO
+            accession id {geoid}"
         ))
     }
 
@@ -56,10 +56,14 @@ geo_info <- function(
                 soft <- paste0(geoid, ".soft")
                 soft_file <- file.path(destdir, soft)
                 if (any(grepl("private", readLines(soft_file)))) {
-                    message(paste(geoid, "is currently private"))
+                    cli::cli_inform(c("i" = "{geoid} is currently private."))
                     return(NA)
                 } else if (any(grepl("blocked", readLines(soft_file)))) {
-                    warning(paste("It seems like your IP access is blocked. Please check the file", soft_file, "for more details."))
+                    cli::cli_warn(c(
+                        "It seems like your IP access is blocked.",
+                        "i" = "Check the file {.file {soft_file}} for more
+                        details."
+                    ))
                     return(NA)
                 } else {
                     return(e)

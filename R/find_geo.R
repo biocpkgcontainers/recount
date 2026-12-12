@@ -34,7 +34,7 @@ find_geo <- function(run, verbose = FALSE, sleep = 1 / 2) {
         return(NA)
     }
 
-    if (verbose) message(paste(Sys.time(), "finding GEO accession id for SRA run", run))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} finding GEO accession id for SRA run {run}"))
     Sys.sleep(sleep)
 
     ## Find uid first
