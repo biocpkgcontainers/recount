@@ -1,3 +1,14 @@
+# recount 1.41.3
+
+BUG FIXES
+
+* The tests now use a relative path on Windows for the files downloaded with
+`download_study()`. `rtracklayer` versions without
+<https://github.com/lawremi/rtracklayer/commit/80a3ad2> fail to read BigWig
+files from Windows paths with a drive letter, such as `C:/`, with the error
+"UCSC library operation failed", which made the R-universe Windows checks
+fail. See <https://github.com/lawremi/rtracklayer/issues/151>.
+
 # recount 1.41.2
 
 SIGNIFICANT USER-VISIBLE CHANGES
