@@ -11,6 +11,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/recount.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/recount)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/recount.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/recount)
+[![R-universe
+checks](https://bioc.r-universe.dev/recount/badges/checks)](https://bioc.r-universe.dev/recount)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/recount.svg)](http://bioconductor.org/packages/stats/bioc/recount/)
 [![Bioc
@@ -25,6 +27,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/recount.svg)
 coverage](https://codecov.io/gh/leekgroup/recount/branch/devel/graph/badge.svg)](https://codecov.io/gh/leekgroup/recount?branch=devel)
 [![R build
 status](https://github.com/leekgroup/recount/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/leekgroup/recount/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/leekgroup/recount/actions/workflows/r-universe.yml/badge.svg)](https://github.com/leekgroup/recount/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/leekgroup/recount)](https://github.com/leekgroup/recount/issues)
 [![GitHub

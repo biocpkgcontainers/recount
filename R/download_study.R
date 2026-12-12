@@ -122,7 +122,11 @@ download_study <- function(
     ## Subset url data
     url_table <- url_table[url_table$project == project, ]
     if (nrow(url_table) == 0) {
-        stop("Invalid 'project' argument. There's no such 'project' in the recount_url data.frame.")
+        cli::cli_abort(c(
+            "Invalid {.arg project} argument.",
+            "x" = "There's no {.val {project}} project in the {.code recount_url}
+            data.frame."
+        ))
     }
 
     ## Use duffel for most links
@@ -174,9 +178,9 @@ download_study <- function(
             return(NULL)
         }
         if (download) {
-            message(paste(
-                Sys.time(), "downloading file", filename, "to",
-                outdir
+            cli::cli_inform(c(
+                "i" = "{format(Sys.time())} downloading file {filename} to
+                {.file {outdir}}"
             ))
             xx <- download_retry(
                 url = url,
@@ -194,9 +198,9 @@ download_study <- function(
         url <- sample_urls$url
         if (download) {
             xx <- sapply(seq_len(nrow(sample_urls)), function(i, ...) {
-                message(paste(
-                    Sys.time(), "downloading file",
-                    sample_urls$file_name[i], "to", outdir
+                cli::cli_inform(c(
+                    "i" = "{format(Sys.time())} downloading file
+                    {sample_urls$file_name[i]} to {.file {outdir}}"
                 ))
                 download_retry(
                     url = sample_urls$url[i],

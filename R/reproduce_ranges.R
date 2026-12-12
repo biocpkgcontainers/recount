@@ -92,7 +92,7 @@ reproduce_ranges <- function(level = "gene", db = "Gencode.v25") {
 
     ## Keep only exons for gene ids that we selected previously
     if (!all(names(exons) %in% names(genes))) {
-        warning("Dropping exons with gene ids not present in the gene list")
+        cli::cli_warn("Dropping exons with gene ids not present in the gene list.")
         exons <- exons[names(exons) %in% names(genes)]
     }
 

@@ -49,7 +49,7 @@ all_metadata <- function(subset = "sra", verbose = TRUE) {
     )
     destfile <- file.path(tempdir(), metafile)
 
-    if (verbose) message(paste(Sys.time(), "downloading the metadata to", destfile))
+    if (verbose) cli::cli_inform(c("i" = "{format(Sys.time())} downloading the metadata to {.file {destfile}}"))
     download_retry(
         url = url,
         destfile = destfile,

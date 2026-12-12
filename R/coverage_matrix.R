@@ -85,7 +85,11 @@ coverage_matrix <- function(
     ## Subset url data
     url_table <- url_table[url_table$project == project, ]
     if (nrow(url_table) == 0) {
-        stop("Invalid 'project' argument. There's no such 'project' in the recount_url data.frame.")
+        cli::cli_abort(c(
+            "Invalid {.arg project} argument.",
+            "x" = "There's no {.val {project}} project in the {.code recount_url}
+            data.frame."
+        ))
     }
 
     ## Find chromosome length if absent

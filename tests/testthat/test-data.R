@@ -41,7 +41,16 @@ test_that("Download URLs", {
 })
 
 ## Test downloading a small project entirely
-tmpdir <- file.path(tempdir(), "SRP002001")
+## On Windows, use a relative path: rtracklayer versions without
+## https://github.com/lawremi/rtracklayer/commit/80a3ad2 fail to read BigWig
+## files from paths with a drive letter, such as C:/, with the error
+## "UCSC library operation failed". See
+## https://github.com/lawremi/rtracklayer/issues/151.
+tmpdir <- if (.Platform$OS.type == "windows") {
+    "SRP002001"
+} else {
+    file.path(tempdir(), "SRP002001")
+}
 urls <- download_study("SRP002001", type = "all", outdir = tmpdir)
 expected_urls <- paste0(
     "http://duffel.rail.bio/recount/",

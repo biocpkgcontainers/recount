@@ -49,11 +49,7 @@ download_retry <- function(
     }
 
     if (N.TRIES == 0L) {
-        stop(
-            "'download_retry()' failed:",
-            "\n  URL: ", url,
-            "\n  error: ", conditionMessage(result)
-        )
+        cli::cli_abort("Failed to download {.url {url}}.", parent = result)
     }
 
     invisible(result)

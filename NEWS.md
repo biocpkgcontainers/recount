@@ -1,3 +1,39 @@
+# recount 1.40.1
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `recount` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. `download_retry()`
+now shows the download error as the cause of its own error.
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `recount`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/recount> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires. `BugReports`
+and the links to the Bioconductor support site now use the
+`https://support.bioconductor.org/tag/recount` format.
+* The GitHub Actions workflow of the `RELEASE_3_24` branch checks the package
+with Bioconductor 3.24.
+* These changes were backported from `recount` versions 1.41.1 to 1.41.3 in
+Bioconductor devel.
+
+BUG FIXES
+
+* The tests now use a relative path on Windows for the files downloaded with
+`download_study()`. `rtracklayer` versions without
+<https://github.com/lawremi/rtracklayer/commit/80a3ad2> fail to read BigWig
+files from Windows paths with a drive letter, such as `C:/`, with the error
+"UCSC library operation failed", which made the R-universe Windows checks
+fail. See <https://github.com/lawremi/rtracklayer/issues/151>.
+
 # recount 1.31.2
 
 SIGNIFICANT USER-VISIBLE CHANGES
